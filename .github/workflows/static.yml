@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🎉 Feliz Cumpleaños 🎂</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(180deg, #ffd54f, #ffb300);
+    overflow-x: hidden;
+    text-align: center;
+    color: white;
+}
+
+
+h1 {
+    margin-top: 40px;
+    font-size: 3em;
+    text-shadow: 2px 2px 8px rgba(0,0,0,0.2);
+}
+
+button {
+    margin: 20px;
+    padding: 15px 30px;
+    font-size: 1.2em;
+    border: none;
+    border-radius: 30px;
+    background: white;
+    color: #ff6f00;
+    cursor: pointer;
+    transition: 0.3s;
+}
+button:hover { transform: scale(1.1); }
+
+.mensajes {
+    margin-top: 20px;
+    font-size: 1.4em;
+    min-height: 50px;
+}
+
+.pastel {
+    position: relative;
+    margin: 40px auto;
+    width: 220px;
+}
+
+.capa {
+    height: 60px;
+    border-radius: 15px;
+    margin: 0 auto;
+}
+
+.capa1 { background: #ff8a80; width: 220px; }
+.capa2 { background: #ff5252; width: 180px; margin-top: -10px; }
+.capa3 { background: #ff1744; width: 140px; margin-top: -10px; }
+
+.glaseado {
+    height: 20px;
+    background: white;
+    border-radius: 10px;
+    margin-top: -10px;
+}
+
+.velas {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-top: -10px;
+}
+
+.vela {
+    width: 8px;
+    height: 35px;
+    background: white;
+    position: relative;
+    border-radius: 3px;
+}
+
+.flama {
+    width: 10px;
+    height: 10px;
+    background: gold;
+    border-radius: 50%;
+    position: absolute;
+    top: -12px;
+    left: -1px;
+    animation: flame 0.2s infinite alternate;
+}
+
+@keyframes flame {
+    from { transform: scale(1); opacity: 1; }
+    to { transform: scale(1.3); opacity: 0.7; }
+}
+
+.cartas { margin-top: 30px; }
+.carta {
+    display: inline-block;
+    background: white;
+    color: #ff6f00;
+    padding: 10px 15px;
+    margin: 10px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+.carta:hover { transform: scale(1.1); }
+
+.modal {
+    display: none;
+    position: fixed;
+    top:0; left:0;
+    width:100%; height:100%;
+    background: rgba(0,0,0,0.6);
+    justify-content:center;
+    align-items:center;
+}
+.modal-contenido {
+    background:white;
+    color:#333;
+    padding:20px;
+    border-radius:15px;
+    max-width:300px;
+}
+
+canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+}
+</style>
+</head>
+
+<body>
+
+
+<audio id="musica" loop>
+  <source src="https://www2.cs.uic.edu/~i101/SoundFiles/HappyBirthday.mid" type="audio/mpeg">
+</audio>
+
+<h1>🎂 ¡Feliz Cumpleaños, GLORIA! 🎂</h1>
+
+<button onclick="iniciar()">Presiona aquí 🎁</button>
+
+<div class="mensajes" id="mensajes"></div>
+
+<div class="pastel">
+    <div class="velas">
+        <div class="vela"><div class="flama"></div></div>
+        <div class="vela"><div class="flama"></div></div>
+        <div class="vela"><div class="flama"></div></div>
+    </div>
+    <div class="capa capa3"></div>
+    <div class="glaseado"></div>
+    <div class="capa capa2"></div>
+    <div class="glaseado"></div>
+    <div class="capa capa1"></div>
+</div>
+
+
+<div class="cartas">
+    <div class="carta" onclick="abrirCarta('Eres una persona increíble 💖')">💌 Carta 1</div>
+    <div class="carta" onclick="abrirCarta('Que la pases super hoy y siempre ✨')">💌 Carta 2</div>
+    <div class="carta" onclick="abrirCarta('Que todos tus sueños se cumplan 🌟')">💌 Carta 3</div>
+</div>
+
+<div class="modal" id="modal" onclick="cerrarCarta()">
+    <div class="modal-contenido" id="contenidoCarta"></div>
+</div>
+
+<canvas id="fuegos"></canvas>
+
+<script>
+function iniciar() {
+    document.getElementById("musica").play();
+    mostrarMensajes();
+    lanzarFuegos();
+}
+
+const textos = [
+    "Hoy celebramos lo especial que eres 🎉",
+    "Que la felicidad te siga siempre 💫",
+    "Este año será increíble para ti 🚀"
+];
+let i = 0;
+function mostrarMensajes(){
+    const cont = document.getElementById("mensajes");
+    setInterval(()=>{
+        if(i < textos.length){
+            cont.innerHTML = textos[i];
+            i++;
+        }
+    },3000);
+}
+
+function abrirCarta(texto){
+    document.getElementById("contenidoCarta").innerText = texto;
+    document.getElementById("modal").style.display = "flex";
+}
+function cerrarCarta(){
+    document.getElementById("modal").style.display = "none";
+}
+
+const canvas = document.getElementById("fuegos");
+const ctx = canvas.getContext("2d");
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+let particles = [];
+
+function lanzarFuegos(){
+    setInterval(()=>{
+        for(let i=0;i<80;i++){
+            particles.push({
+                x: Math.random()*canvas.width,
+                y: Math.random()*canvas.height/2,
+                radius: Math.random()*3+2,
+                color: `hsl(${Math.random()*360},100%,50%)`,
+                speedX:(Math.random()-0.5)*6,
+                speedY:(Math.random()-0.5)*6,
+                life:100
+            });
+        }
+    },1200);
+    animarFuegos();
+}
+
+function animarFuegos(){
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    particles.forEach((p,index)=>{
+        ctx.beginPath();
+        ctx.arc(p.x,p.y,p.radius,0,Math.PI*2);
+        ctx.fillStyle=p.color;
+        ctx.fill();
+        p.x+=p.speedX;
+        p.y+=p.speedY;
+        p.life--;
+        if(p.life<=0) particles.splice(index,1);
+    });
+    requestAnimationFrame(animarFuegos);
+}
+</script>
+
+</body>
+</html>
